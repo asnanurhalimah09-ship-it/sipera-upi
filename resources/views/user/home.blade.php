@@ -8,7 +8,7 @@
                 <h1 class="fw-bolder"><span class="text-primary">SIPERA-UPI</span> Pinjam Ruang Kampus Jadi Lebih
                     Mudah</h1>
                 <p class="lead mb-0">Lihat ruangan yang tersedia, pilih ruangan, lalu ajukan peminjaman.</p>
-                <p class="mt-3 mb-0 text-muted"><i class="fas fa-user"></i> <strong>15</strong> Ruang terdaftar</p>
+                <p class="mt-3 mb-0 text-muted"><i class="fas fa-user"></i> <strong>{{ $totalRuang }}</strong> Ruang terdaftar</p>
             </div>
         </div>
     </header>
@@ -23,7 +23,7 @@
                         <div class="card mb-4 text-center">
                             <div class="card-body">
                                 <i class="fas fa-house fa-2x text-primary mb-2"></i>
-                                <h2 class="card-title">15</h2>
+                                <h2 class="card-title">{{ $totalRuang }}</h2>
                                 <p class="card-text">Total Ruang</p>
                             </div>
                         </div>
@@ -32,7 +32,7 @@
                         <div class="card mb-4 text-center">
                             <div class="card-body">
                                 <i class="fas fa-square-check fa-2x text-success mb-2"></i>
-                                <h2 class="card-title">12</h2>
+                                <h2 class="card-title">{{ $ruangTersedia }}</h2>
                                 <p class="card-text">Ruang Tersedia</p>
                             </div>
                         </div>
@@ -41,7 +41,7 @@
                         <div class="card mb-4 text-center">
                             <div class="card-body">
                                 <i class="fas fa-table-columns fa-2x text-warning mb-2"></i>
-                                <h2 class="card-title">5</h2>
+                                <h2 class="card-title">{{ $totalKategori }}</h2>
                                 <p class="card-text">Kategori Ruang</p>
                             </div>
                         </div>
@@ -55,12 +55,11 @@
                 <!-- Search widget -->
                 <div class="card mb-4">
                     <div class="card-body">
-                        <form action="#">
+                        <form action="{{ route('user.daftar-ruang') }}" method="GET">
                             <div class="input-group">
-                                <input type="text" class="form-control" placeholder="Cari nama ruang di sini"
+                                <input type="text" name="q" class="form-control" placeholder="Cari nama ruang di sini"
                                     required="required">
-                                <button type="submit" class="btn btn-primary">Search <i class="fas
-    fa-paper-plane"></i></button>
+                                <button type="submit" class="btn btn-primary">Search <i class="fas fa-paper-plane"></i></button>
                             </div>
                         </form>
                     </div>

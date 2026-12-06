@@ -4,6 +4,20 @@
 @section('subtitle', 'Data ruangan kampus UPI yang dapat dipinjam')
 
 @section('content')
+    @include('admin._alert')
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <form action="{{ route('admin.ruang.index') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama ruang...">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Cari
+            </button>
+        </form>
+        
+        <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Tambah Ruang
+        </a>
+    </div>
     <div class="card mb-4">
         <div class="card-header">
             <i class="fas fa-table me-1"></i>
@@ -27,7 +41,7 @@
                     <tbody>
                         @forelse ($ruang as $item)
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $ruang->firstItem() + $loop->index }}</td>
                                 <td>{{ $item->nama_ruang }}</td>
                                 <td>{{ $item->lokasi }}</td>
                                 <td>{{ $item->kategori->nama_kategori }}</td>
@@ -42,15 +56,20 @@
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
-                                        <a href="#" class="btn btn-primary btn-sm">
+                                        <a href="{{ route('admin.ruang.show', $item) }}" class="btn btn-primary btn-sm">
                                             <i class="fas fa-eye"></i> Detail
                                         </a>
-                                        <a href="#" class="btn btn-warning btn-sm">
+                                        <a href="{{ route('admin.ruang.edit', $item) }}" class="btn btn-warning btn-sm">
                                             <i class="fas fa-pen"></i> Edit
                                         </a>
-                                        <a href="#" class="btn btn-danger btn-sm">
-                                            <i class="fas fa-trash"></i> Hapus
-                                        </a>
+                                        <form action="{{ route('admin.ruang.destroy', $item) }}" method="POST"
+                                            onsubmit="return confirm('Hapus ruang ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-trash"></i> Hapus
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>
@@ -61,8 +80,11 @@
                         @endforelse
                     </tbody>
                 </table>
-            </div>  
-
-        </div> 
-    </div> 
+            </div>
+           
+            <div class="mt-3 d-flex justify-content-center">
+                {{ $ruang->links() }}
+            </div>
+        </div>
+    </div>
 @endsection

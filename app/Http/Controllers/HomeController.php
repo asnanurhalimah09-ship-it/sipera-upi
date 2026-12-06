@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kategori;
 use App\Models\Ruang;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -16,11 +17,14 @@ class HomeController extends Controller
         return view('user.home', compact('totalRuang', 'ruangTersedia', 'totalKategori'));
     }
 
-    public function daftarRuang()
+    public function daftarRuang(Request $request)
     {
-        // Ruang terbaru tampil paling atas
-        $ruang = Ruang::with('kategori')->latest()->get();
-        
+        // Ruang terbaru tampil paling atas, bisa dicari berdasarkan nama ruang
+        $ruang = Ruang::with('kategori')
+            ->when($request->q, fn($query, $cari) => $query->where('nama_ruang', 'like', "%{$cari}%"))
+            ->latest()
+            ->get();
+
         return view('user.ruang.katalog', compact('ruang'));
     }
 }

@@ -23,8 +23,8 @@
             @forelse ($ruang as $item)
                 <div class="col-lg-4 col-md-6">
                     <div class="card mb-4 h-100">
-                        <img src="{{ asset('assetsUser/img/' . $item->foto) }}" class="card-img-top"
-                            alt="{{ $item->nama_ruang }}" style="height: 200px; object-fit: cover;">
+                        <img src="{{ $item->foto_url }}" class="card-img-top" alt="{{ $item->nama_ruang }}"
+                            style="height: 200px; object-fit: cover;">
                         <div class="card-body d-flex flex-column">
                             <div class="small text-muted">{{ $item->kategori->nama_kategori }}</div>
                             <h2 class="card-title h4">{{ $item->nama_ruang }}</h2>

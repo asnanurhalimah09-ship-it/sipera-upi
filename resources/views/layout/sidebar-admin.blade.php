@@ -17,11 +17,19 @@
                 </a>
 
                 <!-- data ruang -->
-                <a href="{{ route('admin.data-ruang') }}"
-                    class="nav-link {{ request()->routeIs('admin.data-ruang') ? 'active' : '' }}" id="menu-ruang"
+                <a href="{{ route('admin.ruang.index') }}"
+                    class="nav-link {{ request()->routeIs('admin.ruang.*') ? 'active' : '' }}" id="menu-ruang"
                     title="Data Ruang">
                     <div class="sb-nav-link-icon"><i class="fas fa-door-open"></i></div>
                     Data Ruang
+                </a>
+                
+                <!-- data kategori -->
+                <a href="{{ route('admin.kategori.index') }}"
+                    class="nav-link {{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}" id="menu-kategori"
+                    title="Data Kategori">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tags"></i></div>
+                    Data Kategori
                 </a>
             </div>
         </div>

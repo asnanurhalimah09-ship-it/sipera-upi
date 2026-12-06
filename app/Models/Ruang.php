@@ -7,8 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ruang extends Model
 {
-
-    use HasFactory; // agar model dapat memakai RuangFactory
+    use HasFactory;
 
     protected $table = 'ruang';
 
@@ -22,9 +21,20 @@ class Ruang extends Model
         'foto',
     ];
 
-    // Setiap ruang dimiliki oleh satu kategori
     public function kategori()
     {
         return $this->belongsTo(Kategori::class);
+    }
+
+    // Alamat foto ruang: dipanggil sebagai $ruang->foto_url
+    public function getFotoUrlAttribute(): string
+    {
+        if (!$this->foto) {
+            return asset('assetsUser/img/course/1.png'); // gambar bawaan
+        }
+
+        return str_starts_with($this->foto, 'course/')
+            ? asset('assetsUser/img/' . $this->foto) // aset template
+            : asset('storage/' . $this->foto); // hasil upload
     }
 }
