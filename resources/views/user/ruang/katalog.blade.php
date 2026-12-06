@@ -20,35 +20,30 @@
     <!-- START DAFTAR RUANG -->
     <div class="container">
         <div class="row">
-            <!-- Ruang 1: Aula Barat -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card mb-4 h-100">
-                    <img src="{{ asset('assetsUser/img/course/1.png') }}" class="card-img-top" alt="Aula Barat"
-                        style="height: 200px; object-fit: cover;">
-                    <div class="card-body">
-                        <div class="small text-muted">Aula</div>
-                        <h2 class="card-title h4">Aula Barat (Albar)</h2>
-                        <p class="card-text mb-1"><i class="fas fa-location-dot"></i> Kampus UPI</p>
-                        <p class="card-text"><i class="fas fa-user"></i> Kapasitas 500 orang</p>
-                        <div class="fw-bold">Sisa sesi - 3</div>
+            @forelse ($ruang as $item)
+                <div class="col-lg-4 col-md-6">
+                    <div class="card mb-4 h-100">
+                        <img src="{{ asset('assetsUser/img/' . $item->foto) }}" class="card-img-top"
+                            alt="{{ $item->nama_ruang }}" style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted">{{ $item->kategori->nama_kategori }}</div>
+                            <h2 class="card-title h4">{{ $item->nama_ruang }}</h2>
+                            <p class="card-text mb-1"><i class="fas fa-location-dot"></i> {{ $item->lokasi }}</p>
+                            <p class="card-text mb-1"><i class="fas fa-user"></i> Kapasitas {{ $item->kapasitas }}orang</p>
+                            <p class="card-text"><i class="fas fa-square-check"></i> {{ $item->fasilitas }}</p>
+                            @if ($item->sisa_sesi > 0)
+                                <div class="fw-bold">Sisa sesi - {{ $item->sisa_sesi }}</div>
+                            @else
+                                <div class="fw-bold text-danger">Penuh</div>
+                            @endif
+                        </div>
                     </div>
+                </div><!-- END COL -->
+            @empty
+                <div class="col-12 text-center">
+                    <p>Ruang tidak ditemukan.</p>
                 </div>
-            </div><!-- END COL -->
-            
-            <!-- Ruang 2: Barjad -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card mb-4 h-100">
-                    <img src="{{ asset('assetsUser/img/course/4.png') }}" class="card-img-top" alt="Barjad"
-                        style="height: 200px; object-fit: cover;">
-                    <div class="card-body">
-                        <div class="small text-muted">Area Terbuka</div>
-                        <h2 class="card-title h4">Barjad (depan Normal School)</h2>
-                        <p class="card-text mb-1"><i class="fas fa-location-dot"></i> Kampus UPI</p>
-                        <p class="card-text"><i class="fas fa-user"></i> Kapasitas 300 orang</p>
-                        <div class="fw-bold text-danger">Penuh</div>
-                    </div>
-                </div>
-            </div><!-- END COL -->
+            @endforelse
         </div><!-- END ROW -->
     </div><!-- END CONTAINER -->
     <!-- END DAFTAR RUANG -->

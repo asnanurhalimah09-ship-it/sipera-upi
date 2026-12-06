@@ -7,8 +7,7 @@
             <div class="text-center my-5">
                 <h1 class="fw-bolder"><span class="text-primary">SIPERA-UPI</span> Pinjam Ruang Kampus Jadi Lebih
                     Mudah</h1>
-                <p class="lead mb-0">Lihat ruangan yang tersedia, pilih ruangan, lalu ajukan peminjaman tanpa harus
-                    antre di loket.</p>
+                <p class="lead mb-0">Lihat ruangan yang tersedia, pilih ruangan, lalu ajukan peminjaman.</p>
                 <p class="mt-3 mb-0 text-muted"><i class="fas fa-user"></i> <strong>15</strong> Ruang terdaftar</p>
             </div>
         </div>

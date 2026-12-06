@@ -1,14 +1,26 @@
 <?php
+
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;
+
+use App\Models\Kategori;
+use App\Models\Ruang;
+
 class HomeController extends Controller
 {
     public function beranda()
     {
-        return view('user.home');
+        $totalRuang = Ruang::count();
+        $ruangTersedia = Ruang::where('sisa_sesi', '>', 0)->count();
+        $totalKategori = Kategori::count();
+
+        return view('user.home', compact('totalRuang', 'ruangTersedia', 'totalKategori'));
     }
+
     public function daftarRuang()
     {
-        return view('user.ruang.katalog');
+        // Ruang terbaru tampil paling atas
+        $ruang = Ruang::with('kategori')->latest()->get();
+        
+        return view('user.ruang.katalog', compact('ruang'));
     }
 }
