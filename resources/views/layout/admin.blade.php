@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Admin SIPERA-UPI</title>
 
     <!-- SEO Optimization -->
@@ -36,19 +37,25 @@
                 <a class="nav-link dropdown-toggle" id="profile-dropdown" href="#" role="button"
                     data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="fas fa-user fa-fw"></i>
-                    <span class="d-none d-md-inline">Administrator</span>
+                    <span class="d-none d-md-inline">{{ Auth::user()->name }}</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profile-dropdown">
-                    <li class="dropdown-header">Halo, Administrator</li>
-                    <li><a class="dropdown-item" href="#"><i class="fas fa-user fa-fw"></i> Profil Saya</a></li>
+                    <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
+                    <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="fas fa-user fa-fw"></i>
+                            Profil Saya</a></li>
                     <li><a class="dropdown-item" href="{{ route('user.beranda') }}"><i class="fas fa-house fa-fw"></i>
                             Lihat Website</a></li>
                     <li>
                         <hr class="dropdown-divider">
                     </li>
                     <li>
-                        <a class="dropdown-item text-danger" href="#"><i class="fas fa-right-from-bracket fa-fw"></i>
-                            Logout</a>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <a class="dropdown-item text-danger" href="{{ route('logout') }}"
+                                onclick="event.preventDefault(); this.closest('form').submit();">
+                                <i class="fas fa-right-from-bracket fa-fw"></i> Logout
+                            </a>
+                        </form>
                     </li>
                 </ul>
             </li>
@@ -60,27 +67,26 @@
 
         @include('layout.sidebar-admin')
 
+        <!-- ==========================================
+           START: Main Content Area
+           ========================================== -->
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
 
-<!-- ==========================================
-START: Main Content Area
-========================================== -->
-<div id="layoutSidenav_content">
-    <main>
-        <div class="container-fluid px-4">
+                    <!-- START: Page Header -->
+                    <h1 class="mt-4"> @yield('title') </h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active"> @yield('subtitle') </li>
+                    </ol>
+                    <!-- END: Page Header -->
 
-            <!-- START: Page Header -->
-            <h1 class="mt-4"> @yield('title') </h1>
-            <ol class="breadcrumb mb-4">
-                <li class="breadcrumb-item active"> @yield('subtitle') </li>
-            </ol>
-            <!-- END: Page Header -->
+                    <!-- START: Page Content Area -->
+                    @yield('content')
+                    <!-- END: Page Content Area -->
 
-            <!-- START: Page Content Area -->
-            @yield('content')
-            <!-- END: Page Content Area -->
-
-        </div>
-    </main>
+                </div>
+            </main>
 
             <!-- START: Footer Component -->
             <footer class="py-4 bg-light mt-auto">
@@ -92,10 +98,11 @@ START: Main Content Area
             </footer>
             <!-- END: Footer Component -->
         </div>
-<!-- ==========================================
-END: Main Content Area
-========================================== -->
-</div>
+        <!-- ==========================================
+           END: Main Content Area
+           ========================================== -->
+    </div>
+
     <!-- Bootstrap 5 bundle (dropdown, alert yang bisa ditutup) + script SB Admin -->
     <script src="{{ asset('assetsAdmin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assetsAdmin/js/scripts.js') }}"></script>

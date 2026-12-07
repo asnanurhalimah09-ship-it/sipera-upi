@@ -23,7 +23,7 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-door-open"></i></div>
                     Data Ruang
                 </a>
-                
+
                 <!-- data kategori -->
                 <a href="{{ route('admin.kategori.index') }}"
                     class="nav-link {{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}" id="menu-kategori"
@@ -36,8 +36,8 @@
 
         <!-- Sidebar Profile (Dynamic Footer) -->
         <div class="sb-sidenav-footer">
-            <div class="small">Administrator</div>
-            admin@sipera.test
+            <div class="small">{{ Auth::user()->name }}</div>
+            {{ Auth::user()->email }}
         </div>
     </nav>
 </div>

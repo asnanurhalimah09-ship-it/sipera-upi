@@ -27,19 +27,34 @@ tags -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="{{ route('user.beranda') }}">SIPERA-UPI</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-
-                target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.beranda') ? 'active' : '' }}"
-                            href="{{ route('user.beranda') }}">Home</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.daftar-ruang') ? 'active' :
-    '' }}" href="{{ route('user.daftar-ruang') }}">Daftar Ruang</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.beranda') ? 'active' : '' }}" href="{{ route('user.beranda') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('user.daftar-ruang') ? 'active' : '' }}" href="{{ route('user.daftar-ruang') }}">Daftar Ruang</a></li>
 
+                    {{-- Tampil hanya untuk tamu (belum login) --}}
+                    @guest
+                        <li class="nav-item ms-lg-3"><a class="nav-link" href="{{ route('login') }}">Sign In</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-primary btn-sm" href="{{ route('register') }}">Sign Up</a></li>
+                    @endguest
 
-                    <li class="nav-item ms-lg-3"><a class="nav-link" href="#">Sign In</a></li>
-                    <li class="nav-item ms-lg-2"><a class="btn btn-primary btn-sm" href="#">Sign Up</a></li>
+                    {{-- Tampil hanya untuk yang sudah login --}}
+                    @auth
+                        @if (Auth::user()->isAdmin())
+                            <li class="nav-item ms-lg-3"><a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a></li>
+                        @else
+                            <li class="nav-item ms-lg-3"><span class="navbar-text">Halo, {{ Str::before(Auth::user()->name, ' ') }}</span></li>
+                        @endif
+                        <li class="nav-item ms-lg-2">
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                @csrf
+                                <a href="{{ route('logout') }}" class="btn btn-outline-light btn-sm"
+                                    onclick="event.preventDefault(); this.closest('form').submit();">Logout</a>
+                            </form>
+                        </li>
+                    @endauth
 
                 </ul>
             </div>
@@ -73,6 +88,11 @@ tags -->
                     <ul class="list-unstyled mb-0">
                         <li><a class="text-white-50" href="{{ route('user.beranda') }}">Home</a></li>
                         <li><a class="text-white-50" href="{{ route('user.daftar-ruang') }}">Daftar Ruang</a></li>
+                        @auth
+                            @if (Auth::user()->isAdmin())
+                                <li><a class="text-white-50" href="{{ route('admin.dashboard') }}">Admin</a></li>
+                            @endif
+                        @endauth
                     </ul>
                 </div><!--- END COL -->
                 <div class="col-lg-2 col-sm-6 mb-4">
