@@ -20,7 +20,8 @@
     <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
         <div>
             <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
-                <img src="{{ asset('assetsUser/img/logo-sipera.svg') }}" alt="Logo SIPERA-UPI" style="height: 56px;">
+                <img src="{{ asset('assetsUser/img/logo-sipera-hitam.svg') }}" alt="Logo SIPERA-UPI"
+                    style="height: 56px;">
             </a>
         </div>
 
