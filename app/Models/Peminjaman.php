@@ -55,6 +55,10 @@ class Peminjaman extends Model
             return 'Selesai';
         }
 
+        if ($this->status == 'terlambat') {
+            return 'Terlambat';
+        }
+
         return 'Ditolak';
     }
 
