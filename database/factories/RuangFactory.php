@@ -14,7 +14,7 @@ class RuangFactory extends Factory
     {
         return [
             'kategori_id' => Kategori::inRandomOrder()->value('id'),
-            'nama_ruang' => fake()->randomElement(['Ruang Kelas', 'Ruang Diskusi', 'Ruang Seminar', 'Laboratorium']) . ' ' . fake()->numberBetween(101, 510),
+            'nama_ruang' => fake()->randomElement(['Ruang Kelas', 'Ruang Diskusi', 'Ruang Seminar']) . ' ' . fake()->numberBetween(101, 510),
             'lokasi' => 'Gedung ' . fake()->randomElement(['A', 'B', 'C', 'D']) . ' Lantai ' . fake()->numberBetween(1, 5),
             'kapasitas' => fake()->numberBetween(20, 120),
             'fasilitas' => fake()->randomElement(['AC, Proyektor', 'AC, Proyektor, Sound System', 'Kipas, Papan Tulis', 'AC, Smart TV, Wi-Fi']),

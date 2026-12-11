@@ -5,8 +5,7 @@
     <header class="py-5 bg-light border-bottom mb-4">
         <div class="container">
             <div class="text-center my-5">
-                <h1 class="fw-bolder"><span class="text-primary">SIPERA-UPI</span> Pinjam Ruang Kampus Jadi Lebih
-                    Mudah</h1>
+                <h1 class="fw-bolder"><span class="text-primary">SIPERA-UPI</span> Pinjam Ruang Kampus Jadi Lebih Mudah</h1>
                 <p class="lead mb-0">Lihat ruangan yang tersedia, pilih ruangan, lalu ajukan peminjaman.</p>
                 <p class="mt-3 mb-0 text-muted"><i class="fas fa-user"></i> <strong>{{ $totalRuang }}</strong> Ruang terdaftar</p>
             </div>

@@ -11,7 +11,7 @@
     <meta name="description" content="Admin Sistem Peminjaman Ruangan Kampus UPI">
     <meta name="author" content="Admin SIPERA">
 
-    <!-- SB Admin (Start Bootstrap): CSS sudah termasuk Bootstrap 5 -->
+    <!-- SB Admin (Start Bootstrap) -->
     <link href="{{ asset('assetsAdmin/css/styles.css') }}" rel="stylesheet">
     <!-- Font Awesome (ikon bawaan SB Admin), disalin lokal supaya bisa offline -->
     <script src="{{ asset('assetsAdmin/libs/fontawesome/js/all.min.js') }}"></script>

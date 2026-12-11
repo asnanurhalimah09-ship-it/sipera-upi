@@ -3,17 +3,24 @@
 @section('title', 'Data Ruang')
 @section('subtitle', 'Data ruangan kampus UPI yang dapat dipinjam')
 
+@push('styles')
+    <style>
+        .paging-bawah nav > div.d-sm-flex { flex-direction: column-reverse; }
+        .paging-bawah nav p.small { margin-bottom: 0; text-align: center; }
+    </style>
+@endpush
+
 @section('content')
     @include('admin._alert')
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <form action="{{ route('admin.ruang.index') }}" method="GET" class="d-flex gap-2">
             <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama ruang...">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary text-nowrap">
                 <i class="fas fa-search"></i> Cari
             </button>
         </form>
-        
+
         <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">
             <i class="fas fa-plus"></i> Tambah Ruang
         </a>
@@ -82,7 +89,7 @@
                 </table>
             </div>
            
-            <div class="mt-3 d-flex justify-content-center">
+            <div class="paging-bawah mt-3 d-flex justify-content-center">
                 {{ $ruang->links() }}
             </div>
         </div>

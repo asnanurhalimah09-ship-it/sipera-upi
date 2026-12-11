@@ -15,7 +15,7 @@ class RuangController extends Controller
         $ruang = Ruang::with('kategori')
             ->when($request->q, fn($query, $cari) => $query->where('nama_ruang', 'like', "%{$cari}%"))
             ->orderBy('nama_ruang')
-            ->paginate(10)
+            ->paginate(5)
             ->withQueryString();
 
         return view('admin.data-ruang', compact('ruang'));
@@ -41,6 +41,11 @@ class RuangController extends Controller
 
         return redirect()->route('admin.ruang.index')
             ->with('success', 'Ruang berhasil ditambahkan.');
+    }
+
+    public function show(Ruang $ruang)
+    {
+        return view('admin.ruang.show', compact('ruang'));
     }
 
     public function edit(Ruang $ruang)

@@ -8,28 +8,28 @@
         <div class="card-body">
             <h4 class="mb-3">{{ $ruang->nama_ruang }}</h4>
 
-            <img src="{{ $ruang->foto_url }}" alt="Foto {{ $ruang->nama_ruang }}" class="img-thumbnail mb-3"
-                style="max-height: 220px;">
+            <img src="{{ $ruang->foto_url }}" alt="Foto {{ $ruang->nama_ruang }}"
+                class="img-thumbnail mb-3" style="max-height: 220px;">
 
             <table class="table table-borderless" style="max-width: 560px;">
                 <tr>
-                    <th style="width: 160px;">Lokasi</th>
+                    <th style="width: 160px;">Kategori</th>
+                    <td>{{ $ruang->kategori->nama_kategori }}</td>
+                </tr>
+                <tr>
+                    <th>Lokasi</th>
                     <td>{{ $ruang->lokasi }}</td>
+                </tr>
+                <tr>
+                    <th>Kapasitas</th>
+                    <td>{{ $ruang->kapasitas }}</td>
                 </tr>
                 <tr>
                     <th>Fasilitas</th>
                     <td>{{ $ruang->fasilitas }}</td>
                 </tr>
                 <tr>
-                    <th>Kategori</th>
-                    <td>{{ $ruang->kategori->nama_kategori }}</td>
-                </tr>
-                <tr>
-                    <th>Kapasitas</th>
-                    <td>{{ $ruang->kapasitas }} orang</td>
-                </tr>
-                <tr>
-                    <th>Sisa Sesi</th>
+                    <th>Sisa sesi</th>
                     <td>{{ $ruang->sisa_sesi }}</td>
                 </tr>
                 <tr>
@@ -48,9 +48,7 @@
                 <a href="{{ route('admin.ruang.edit', $ruang) }}" class="btn btn-warning">
                     <i class="fas fa-pen"></i> Edit
                 </a>
-                <a href="{{ route('admin.ruang.index') }}" class="btn btn-secondary">
-                    Kembali
-                </a>
+                <a href="{{ route('admin.ruang.index') }}" class="btn btn-secondary">Kembali</a>
             </div>
         </div>
     </div>

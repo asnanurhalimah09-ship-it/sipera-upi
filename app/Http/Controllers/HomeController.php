@@ -23,7 +23,8 @@ class HomeController extends Controller
         $ruang = Ruang::with('kategori')
             ->when($request->q, fn($query, $cari) => $query->where('nama_ruang', 'like', "%{$cari}%"))
             ->latest()
-            ->get();
+            ->paginate(6)
+            ->withQueryString();
 
         return view('user.ruang.katalog', compact('ruang'));
     }

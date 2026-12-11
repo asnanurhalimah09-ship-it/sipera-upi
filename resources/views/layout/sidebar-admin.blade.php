@@ -31,6 +31,22 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-tags"></i></div>
                     Data Kategori
                 </a>
+
+                <!-- data peminjaman -->
+                <a href="{{ route('admin.peminjaman.index') }}"
+                    class="nav-link {{ request()->routeIs('admin.peminjaman.*') ? 'active' : '' }}" id="menu-peminjaman"
+                    title="Data Peminjaman">
+                    <div class="sb-nav-link-icon"><i class="fas fa-receipt"></i></div>
+                    Data Peminjaman
+                </a>
+
+                <!-- data pengguna -->
+                <a href="{{ route('admin.pengguna.index') }}"
+                    class="nav-link {{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}" id="menu-pengguna"
+                    title="Data Pengguna">
+                    <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                    Data Pengguna
+                </a>
             </div>
         </div>
 
